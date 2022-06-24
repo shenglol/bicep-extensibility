@@ -1,0 +1,7 @@
+{
+  "areaPath": "One\\Azure-ARM\\Deployments",
+  "iterationPath": "One\\Custom\\Azure-ARM",
+  "notificationAliases": [
+    "azuregovenglt@microsoft.com"
+  ]
+}

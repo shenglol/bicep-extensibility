@@ -1,0 +1,3 @@
+[submodule "bicep-extensibility"]
+	path = bicep-extensibility
+	url = https://github.com/Azure/bicep-extensibility
