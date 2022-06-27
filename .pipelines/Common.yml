@@ -89,7 +89,7 @@ stages:
         inputs:
           command: 'test'
           projects: $(BuildSolution)
-          arguments: '--filter "Category=Unit" --configuration $(BuildConfiguration) --logger trx --blame --collect:"XPlat Code Coverage" --settings $(BuildRootDir)\.github\workflows\codecov.runsettings --results-directory $(BuildRootDir)\TestResults\'
+          arguments: '--filter "Category=Unit" --configuration $(BuildConfiguration) --logger trx --blame --collect:"XPlat Code Coverage" --results-directory $(BuildRootDir)\TestResults\'
           publishTestResults: false
 
       - task: PublishTestResults@2
