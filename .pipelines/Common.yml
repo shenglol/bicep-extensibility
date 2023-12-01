@@ -31,7 +31,9 @@ stages:
         displayName: Build
         inputs:
           command: build
-          projects: $(BuildSolution)
+          projects: |
+            $(BuildRootDir)\src\Azure.Deployments.Extensibility.Core\Azure.Deployments.Extensibility.Core.csproj
+            $(BuildRootDir)\src\Azure.Deployments.Extensibility.Providers.Kubernetes\Azure.Deployments.Extensibility.Providers.Kubernetes.csproj
           arguments: '--configuration $(BuildConfiguration) /p:PublicRelease=${{ parameters.official }}'
       
       - task: onebranch.pipeline.signing@1
@@ -40,7 +42,7 @@ stages:
           command: 'sign'
           signing_profile: 'external_distribution'
           files_to_sign: '**/*.dll'
-          search_root: '$(BuildRootDir)\src\Azure.Deployments.Extensibility.Core\obj\$(BuildConfiguration)\$(TargetFramework)\'
+          search_root: '$(BuildRootDir)\src\Azure.Deployments.Extensibility.Core\obj\$(BuildConfiguration)\'
 
       - task: onebranch.pipeline.signing@1
         displayName: Sign Azure.Deployments.Extensibility.Core bin
@@ -48,7 +50,7 @@ stages:
           command: 'sign'
           signing_profile: 'external_distribution'
           files_to_sign: '**/*.dll'
-          search_root: '$(BuildRootDir)\src\Azure.Deployments.Extensibility.Core\bin\$(BuildConfiguration)\$(TargetFramework)\'
+          search_root: '$(BuildRootDir)\src\Azure.Deployments.Extensibility.Core\bin\$(BuildConfiguration)\'
 
       - task: onebranch.pipeline.signing@1
         displayName: Sign Azure.Deployments.Extensibility.Providers.Kubernetes obj
@@ -56,7 +58,7 @@ stages:
           command: 'sign'
           signing_profile: 'external_distribution'
           files_to_sign: '**/*.dll'
-          search_root: '$(BuildRootDir)\src\Azure.Deployments.Extensibility.Providers.Kubernetes\obj\$(BuildConfiguration)\$(TargetFramework)\'
+          search_root: '$(BuildRootDir)\src\Azure.Deployments.Extensibility.Providers.Kubernetes\obj\$(BuildConfiguration)\'
 
       - task: onebranch.pipeline.signing@1
         displayName: Sign Azure.Deployments.Extensibility.Providers.Kubernetes bin
@@ -64,7 +66,7 @@ stages:
           command: 'sign'
           signing_profile: 'external_distribution'
           files_to_sign: '**/*.dll'
-          search_root: '$(BuildRootDir)\src\Azure.Deployments.Extensibility.Providers.Kubernetes\bin\$(BuildConfiguration)\$(TargetFramework)\'
+          search_root: '$(BuildRootDir)\src\Azure.Deployments.Extensibility.Providers.Kubernetes\bin\$(BuildConfiguration)\'
       
       - task: DotNetCoreCLI@2
         displayName: Pack
@@ -88,7 +90,9 @@ stages:
         displayName: Test
         inputs:
           command: 'test'
-          projects: $(BuildSolution)
+          projects: |
+            $(BuildRootDir)\src\Azure.Deployments.Extensibility.Core\Azure.Deployments.Extensibility.Core.Tests.Unit.csproj
+            $(BuildRootDir)\src\Azure.Deployments.Extensibility.Providers.Kubernetes\Azure.Deployments.Extensibility.Providers.Kubernetes.Tests.Unit.csproj
           arguments: '--filter "Category=Unit" --configuration $(BuildConfiguration) --logger trx --blame --collect:"XPlat%20Code%20Coverage" --results-directory $(BuildRootDir)\TestResults\'
           publishTestResults: false
 
