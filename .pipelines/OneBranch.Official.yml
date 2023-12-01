@@ -29,7 +29,7 @@ variables:
   BuildRootDir: $(Build.SourcesDirectory)\bicep-extensibility
   BuildSolution: $(BuildRootDir)\Azure.Deployments.Extensibility.sln
   BuildConfiguration: Release
-  TargetFramework: net6.0
+  TargetFramework: net7.0
 
   # Docker images which are used to build the project https://aka.ms/obpipelines/containers
   WindowsContainerImage: 'onebranch.azurecr.io/windows/ltsc2019/vse2022:latest'
