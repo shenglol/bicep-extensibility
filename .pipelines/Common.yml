@@ -34,6 +34,7 @@ stages:
           projects: |
             $(BuildRootDir)\src\Azure.Deployments.Extensibility.Core\Azure.Deployments.Extensibility.Core.csproj
             $(BuildRootDir)\src\Azure.Deployments.Extensibility.Providers.Kubernetes\Azure.Deployments.Extensibility.Providers.Kubernetes.csproj
+            $(BuildRootDir)\src\Azure.Deployments.Extensibility.Providers.Kubernetes\Azure.Deployments.Extensibility.Extensions.Kubernetes.csproj
           arguments: '--configuration $(BuildConfiguration) /p:PublicRelease=${{ parameters.official }}'
       
       - task: onebranch.pipeline.signing@1
@@ -67,6 +68,22 @@ stages:
           signing_profile: 'external_distribution'
           files_to_sign: '**/*.dll'
           search_root: '$(BuildRootDir)\src\Azure.Deployments.Extensibility.Providers.Kubernetes\bin\$(BuildConfiguration)\'
+
+      - task: onebranch.pipeline.signing@1
+        displayName: Sign Azure.Deployments.Extensibility.Extensions.Kubernetes obj
+        inputs:
+          command: 'sign'
+          signing_profile: 'external_distribution'
+          files_to_sign: '**/*.dll'
+          search_root: '$(BuildRootDir)\src\Azure.Deployments.Extensibility.Extensions.Kubernetes\obj\$(BuildConfiguration)\'
+
+      - task: onebranch.pipeline.signing@1
+        displayName: Sign Azure.Deployments.Extensibility.Extensions.Kubernetes bin
+        inputs:
+          command: 'sign'
+          signing_profile: 'external_distribution'
+          files_to_sign: '**/*.dll'
+          search_root: '$(BuildRootDir)\src\Azure.Deployments.Extensibility.Extensions.Kubernetes\bin\$(BuildConfiguration)\'
       
       - task: DotNetCoreCLI@2
         displayName: Pack
@@ -93,6 +110,7 @@ stages:
           projects: |
             $(BuildRootDir)\src\Azure.Deployments.Extensibility.Core\Azure.Deployments.Extensibility.Core.Tests.Unit.csproj
             $(BuildRootDir)\src\Azure.Deployments.Extensibility.Providers.Kubernetes\Azure.Deployments.Extensibility.Providers.Kubernetes.Tests.Unit.csproj
+            $(BuildRootDir)\src\Azure.Deployments.Extensibility.Providers.Kubernetes\Azure.Deployments.Extensibility.Extensions.Kubernetes.Tests.Unit.csproj
           arguments: '--filter "Category=Unit" --configuration $(BuildConfiguration) --logger trx --blame --collect:"XPlat%20Code%20Coverage" --results-directory $(BuildRootDir)\TestResults\'
           publishTestResults: false
 
