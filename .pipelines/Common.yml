@@ -33,6 +33,7 @@ stages:
           command: build
           projects: |
             $(BuildRootDir)\src\Azure.Deployments.Extensibility.Core\Azure.Deployments.Extensibility.Core.csproj
+            $(BuildRootDir)\src\Azure.Deployments.Extensibility.AspNetCore\Azure.Deployments.Extensibility.AspNetCore.csproj
             $(BuildRootDir)\src\Azure.Deployments.Extensibility.Providers.Kubernetes\Azure.Deployments.Extensibility.Providers.Kubernetes.csproj
             $(BuildRootDir)\src\Azure.Deployments.Extensibility.Extensions.Kubernetes\Azure.Deployments.Extensibility.Extensions.Kubernetes.csproj
           arguments: '--configuration $(BuildConfiguration) /p:PublicRelease=${{ parameters.official }}'
@@ -52,6 +53,22 @@ stages:
           signing_profile: 'external_distribution'
           files_to_sign: '**/*.dll'
           search_root: '$(BuildRootDir)\src\Azure.Deployments.Extensibility.Core\bin\$(BuildConfiguration)\'
+
+      - task: onebranch.pipeline.signing@1
+        displayName: Sign Azure.Deployments.Extensibility.AspNetCore obj
+        inputs:
+          command: 'sign'
+          signing_profile: 'external_distribution'
+          files_to_sign: '**/*.dll'
+          search_root: '$(BuildRootDir)\src\Azure.Deployments.Extensibility.AspNetCore\obj\$(BuildConfiguration)\'
+
+      - task: onebranch.pipeline.signing@1
+        displayName: Sign Azure.Deployments.Extensibility.AspNetCore bin
+        inputs:
+          command: 'sign'
+          signing_profile: 'external_distribution'
+          files_to_sign: '**/*.dll'
+          search_root: '$(BuildRootDir)\src\Azure.Deployments.Extensibility.AspNetCore\bin\$(BuildConfiguration)\'
 
       - task: onebranch.pipeline.signing@1
         displayName: Sign Azure.Deployments.Extensibility.Providers.Kubernetes obj
