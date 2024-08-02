@@ -36,7 +36,7 @@ stages:
             $(BuildRootDir)\src\Azure.Deployments.Extensibility.AspNetCore\Azure.Deployments.Extensibility.AspNetCore.csproj
             $(BuildRootDir)\src\Azure.Deployments.Extensibility.Providers.Kubernetes\Azure.Deployments.Extensibility.Providers.Kubernetes.csproj
             $(BuildRootDir)\src\Azure.Deployments.Extensibility.Extensions.Kubernetes\Azure.Deployments.Extensibility.Extensions.Kubernetes.csproj
-          arguments: '--configuration $(BuildConfiguration) /p:PublicRelease=${{ parameters.official }}'
+          arguments: '--configfile $(Build.SourcesDirectory)/NuGet.Config --configuration $(BuildConfiguration) /p:PublicRelease=${{ parameters.official }}'
       
       - task: onebranch.pipeline.signing@1
         displayName: Sign Azure.Deployments.Extensibility.Core obj
