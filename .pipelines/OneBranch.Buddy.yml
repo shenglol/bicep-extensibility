@@ -27,7 +27,7 @@ variables:
 
   # Docker images which are used to build the project https://aka.ms/obpipelines/containers
   WindowsContainerImage: 'onebranch.azurecr.io/windows/ltsc2019/vse2022:latest'
-  LinuxContainerImage: 'mcr.microsoft.com/onebranch/cbl-mariner/build:2.0'
+  LinuxContainerImage: 'mcr.microsoft.com/onebranch/azurelinux/build:3.0'
 resources:
   repositories: 
     - repository: templates
