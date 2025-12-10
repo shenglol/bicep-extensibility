@@ -1,0 +1,12 @@
+schemaVersion: 1.0.0
+providers:
+- provider: InventoryAsCode
+  version: 1.0.0
+  metadata:
+    isProduction: true
+    accountableOwners:
+      service: 67fa35d2-495a-4f32-aee6-9dac46f7ecce
+    routing:
+      defaultAreaPath:
+        org: msazure
+        path: One\Azure-ARM\Deployments
