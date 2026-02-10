@@ -10,3 +10,12 @@ providers:
       defaultAreaPath:
         org: msazure
         path: One\Azure-ARM\Deployments
+- provider: Ownership/CodeReviewers
+  version: 1.0.0
+  metadata:
+    options:
+      allowInheritance: true
+    reviewers:
+    - scope: '[AnyFile]'
+      optional:
+      - armdeploymentspr
